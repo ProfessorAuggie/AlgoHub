@@ -1,7 +1,7 @@
 # AlgoHub
 
 > **Learn. Practice. Visualize.**  
-> A calm, zero-build central gateway connecting the DSA ecosystem — **DSAlgoLab**, **CodeNerve**, and **AlgoNerve** — paired with an interactive isometric Bubble Sort playground.
+> A calm, zero-build central gateway connecting the DSA ecosystem — **DSAlgoLab**, **CodeNerve**, and **AlgoNerve** — paired with an interactive isometric sorting playground.
 
 ![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20ES%20Modules-e2705a?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-0-2a2b2f?style=flat-square)
@@ -24,11 +24,12 @@ AlgoHub serves as the unified entry point to three focused Data Structures & Alg
 
 ## Highlights & Features
 
-### 1. Isometric Bubble Sort Playground (`src/sort-demo.js`)
-- **Interactive SVG Visualization:** Renders an isometric 7-bar stage (`[3, 5, 7, 2, 6, 1, 4]`) with hatched shadows, depth-sorted bars, and dynamic `Compare` / `Swap` / `Sorted` callout pills.
+### 1. Isometric Sorting Playground (`src/sort-demo.js`)
+- **Three Sorting Algorithms:** Switch seamlessly between **Bubble sort**, **Selection sort**, and **Insertion sort** via the segmented algorithm selector.
+- **Interactive SVG Visualization:** Renders an isometric 7-bar stage (`[3, 5, 7, 2, 6, 1, 4]`) with hatched shadows, depth-sorted bars, and dynamic `Compare` / `New min` / `Shift` / `Swap` / `Sorted` callout pills.
 - **Full Playback Controls:** Step backward (`Previous step`), auto-play/pause (`Play` / `Pause` at `1150ms` intervals), step forward (`Next step`), and `Restart`.
-- **Smooth Motion & Tab Awareness:** Animates adjacent swaps along a cosine-eased arc (`420ms`) and automatically pauses playback when the browser tab becomes hidden (`visibilitychange`).
-- **Accessible Announcements:** Updates a visually hidden `aria-live="polite"` region with the current array state and operation on every step.
+- **Smooth Motion & Tab Awareness:** Animates swaps and shifts along cosine-eased isometric arcs (`420ms`) and automatically pauses playback when the browser tab becomes hidden (`visibilitychange`).
+- **Accessible Announcements:** Updates a visually hidden `aria-live="polite"` region with the active algorithm, current array state, and operation on every step.
 
 ### 2. Flash-Free Light & Dark Theming (`index.html`, `src/app.js`, `styles.css`)
 - **Pre-Paint Theme Bootstrap:** An inline script in `<head>` resolves the saved theme before first paint (`algohub:theme`, falling back to `dsalgolab:theme`, then `prefers-color-scheme: dark`) and syncs `<meta name="theme-color">`.
@@ -51,7 +52,7 @@ AlgoHub/
 ├── styles.css                                 # Font faces, light/dark CSS tokens, layout, responsive rules
 ├── src/
 │   ├── app.js                                 # Shell rendering, platform cards, theme & mobile nav state
-│   └── sort-demo.js                           # Isometric Bubble Sort step generator, SVG renderer & controls
+│   └── sort-demo.js                           # Isometric Bubble, Selection & Insertion sort SVG playground
 └── assets/
     └── fonts/
         ├── inter-latin-BwkfbSeq.woff2         # Inter Variable (Latin)
@@ -101,5 +102,5 @@ Because every asset is static and self-contained, you can deploy the repository 
 ## Customization
 
 - **Add or edit platform cards:** Update the `PLATFORMS` array and navigation links in [`src/app.js`](src/app.js).
-- **Change the sorting demo dataset:** Edit `values` inside `bubbleSort()` in [`src/sort-demo.js`](src/sort-demo.js).
+- **Change the sorting demo dataset:** Edit `INITIAL_VALUES` in [`src/sort-demo.js`](src/sort-demo.js).
 - **Adjust theme colors or spacing tokens:** Modify CSS custom properties under `:root` and `:root[data-theme="dark"]` in [`styles.css`](styles.css).

@@ -547,6 +547,36 @@ mark {
   font-size: 16px;
   stroke-width: 2;
 }
+.sort-algos {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper-sunk);
+}
+.sort-algos button {
+  padding: 6px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  color: var(--ink-3);
+  transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.sort-algos button:hover:not(.is-active) {
+  color: var(--ink);
+  background: var(--hover);
+}
+.sort-algos button.is-active {
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-ctl);
+}
 
 /* Three Platform Cards */
 .platforms {
@@ -798,7 +828,8 @@ mark {
   }
   .is-fresh,
   .platform-card,
-  .platform-cta__btn .icon {
+  .platform-cta__btn .icon,
+  .sort-algos button {
     animation: none;
     transition: none;
   }

@@ -1,13 +1,15 @@
-// Isometric Bubble Sort playground reused from DSAlgoLab (AlgoLab/assets/home-sort.js).
+// Isometric Sorting playground (Bubble, Selection, and Insertion sort), adapted from DSAlgoLab.
+const INITIAL_VALUES = [3, 5, 7, 2, 6, 1, 4];
+
 function bubbleSort() {
-  const values = [3, 5, 7, 2, 6, 1, 4];
+  const values = [...INITIAL_VALUES];
   const steps = [];
   for (let end = values.length - 1; end > 0; end--) {
     let changed = false;
     for (let i = 0; i < end; i++) {
       const swap = values[i] > values[i + 1];
       if (!steps.length && !swap) continue;
-      steps.push({ values: [...values], i, swap });
+      steps.push({ values: [...values], a: i, b: i + 1, swap });
       if (swap) {
         [values[i], values[i + 1]] = [values[i + 1], values[i]];
         changed = true;
@@ -15,12 +17,62 @@ function bubbleSort() {
     }
     if (!changed) break;
   }
-  steps.push({ values, i: -1 });
+  steps.push({ values, a: -1, b: -1, swap: false });
   return steps;
 }
 
-const steps = bubbleSort();
-const last = steps.length - 1;
+function selectionSort() {
+  const values = [...INITIAL_VALUES];
+  const steps = [];
+  for (let i = 0; i < values.length - 1; i++) {
+    let min = i;
+    for (let j = i + 1; j < values.length; j++) {
+      const better = values[j] < values[min];
+      steps.push({
+        values: [...values],
+        a: min,
+        b: j,
+        swap: false,
+        label: better ? "New min" : "Compare",
+      });
+      if (better) min = j;
+    }
+    if (min !== i) {
+      steps.push({ values: [...values], a: i, b: min, swap: true, label: "Swap" });
+      [values[i], values[min]] = [values[min], values[i]];
+    }
+  }
+  steps.push({ values, a: -1, b: -1, swap: false });
+  return steps;
+}
+
+function insertionSort() {
+  const values = [...INITIAL_VALUES];
+  const steps = [];
+  for (let i = 1; i < values.length; i++) {
+    for (let j = i; j > 0; j--) {
+      const swap = values[j - 1] > values[j];
+      steps.push({
+        values: [...values],
+        a: j - 1,
+        b: j,
+        swap,
+        label: swap ? "Shift" : "Compare",
+      });
+      if (!swap) break;
+      [values[j - 1], values[j]] = [values[j], values[j - 1]];
+    }
+  }
+  steps.push({ values, a: -1, b: -1, swap: false });
+  return steps;
+}
+
+const ALGORITHMS = {
+  bubble: { name: "Bubble", title: "Bubble sort", steps: bubbleSort() },
+  selection: { name: "Selection", title: "Selection sort", steps: selectionSort() },
+  insertion: { name: "Insertion", title: "Insertion sort", steps: insertionSort() },
+};
+
 const x = (i) => 101 + 73 * i;
 const y = (i) => 332 - 24 * i;
 const height = (value) => 30 + value * 17;
@@ -71,10 +123,14 @@ const icon = (name) =>
   `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
 
 export function mountDemo(element) {
+  let algoKey = "bubble";
+  let steps = ALGORITHMS[algoKey].steps;
+  let last = steps.length - 1;
+
   element.innerHTML = `
     ${drawing}
-    <div class="sort-controls" dir="ltr" role="group" aria-label="Bubble sort">
-      <b>Bubble sort</b>
+    <div class="sort-controls" dir="ltr" role="group" aria-label="${ALGORITHMS[algoKey].title}">
+      <b class="sort-title">${ALGORITHMS[algoKey].title}</b>
       <div class="sort-buttons">
         ${Object.entries({
           prev: "Previous step",
@@ -89,10 +145,21 @@ export function mountDemo(element) {
           .join("")}
       </div>
     </div>
+    <div class="sort-algos" dir="ltr" role="group" aria-label="Sorting algorithm">
+      ${Object.entries(ALGORITHMS)
+        .map(
+          ([key, algo]) =>
+            `<button type="button" data-algo="${key}" class="${key === algoKey ? "is-active" : ""}" aria-pressed="${key === algoKey}">${algo.name}</button>`,
+        )
+        .join("")}
+    </div>
     <span class="sr-only" aria-live="polite"></span>`;
 
+  const controlsEl = element.querySelector(".sort-controls");
+  const titleEl = element.querySelector(".sort-title");
+  const algoButtons = [...element.querySelectorAll("[data-algo]")];
   const buttons = Object.fromEntries(
-    [...element.querySelectorAll("button")].map((btn) => [btn.dataset.demo, btn]),
+    [...element.querySelectorAll("[data-demo]")].map((btn) => [btn.dataset.demo, btn]),
   );
   const group = element.querySelector(".sort-bars");
   const note = element.querySelector(".sort-note");
@@ -106,23 +173,25 @@ export function mountDemo(element) {
   let timer = null;
   let frame = null;
 
-  function annotate({ i, values, swap }) {
-    const label = i < 0 ? "Sorted" : swap ? "Swap" : "Compare";
-    const middle = i < 0 ? 300 : x(i) + 36.5;
+  function annotate({ a, b, values, swap, label: customLabel }) {
+    const label = a < 0 ? "Sorted" : customLabel || (swap ? "Swap" : "Compare");
+    const middle = a < 0 ? 300 : (x(a) + x(b)) / 2;
     const top = (n) => y(n) - height(values[n]) - 30;
-    const left = top(i);
-    const right = top(i + 1);
-    const apex = Math.min(left, right) - 71;
+    const left = a < 0 ? 0 : top(a);
+    const right = a < 0 ? 0 : top(b);
+    let minTop = Math.min(left, right);
+    for (let k = a + 1; k < b; k++) minTop = Math.min(minTop, top(k));
+    const apex = minTop - 71;
     const high = apex < 32;
-    const tx = i < 0 ? 289 : high ? middle - 124 : middle;
-    const ty = i < 0 ? 60 : high ? 21 : apex;
+    const tx = a < 0 ? 289 : high ? Math.max(72, Math.min(568, middle - 124)) : middle;
+    const ty = a < 0 ? 60 : high ? 21 : apex;
     const controlY = Math.max(-10, apex + 10);
     note.innerHTML = `
       ${
-        i < 0
+        a < 0
           ? ""
-          : `<path d="M${x(i)} ${left} C${x(i) - 6} ${controlY} ${x(i + 1) + 6} ${controlY} ${x(i + 1)} ${right}" fill="none" stroke-width="3" ${swap ? "" : 'stroke-dasharray="4 6"'}/>
-      <path d="M${x(i) - 9} ${left - 9}l9 9 8-11M${x(i + 1) - 8} ${right - 11}l8 11 9-9" fill="none" stroke-width="3"/>`
+          : `<path d="M${x(a)} ${left} C${x(a) - 6} ${controlY} ${x(b) + 6} ${controlY} ${x(b)} ${right}" fill="none" stroke-width="3" ${swap ? "" : 'stroke-dasharray="4 6"'}/>
+      <path d="M${x(a) - 9} ${left - 9}l9 9 8-11M${x(b) - 8} ${right - 11}l8 11 9-9" fill="none" stroke-width="3"/>`
       }
       <g transform="translate(${tx} ${ty})">
         <rect y="-18" height="36" rx="18" fill="var(--art-top)" stroke-width="2"/>
@@ -134,7 +203,7 @@ export function mountDemo(element) {
     pill.setAttribute("width", width);
     pill.setAttribute("x", -width / 2);
     element.querySelector(".sr-only").textContent =
-      `${values.join(", ")}. ${label} ${i < 0 ? "" : values.slice(i, i + 2).join(", ")}`;
+      `${ALGORITHMS[algoKey].title}. ${values.join(", ")}. ${label} ${a < 0 ? "" : `${values[a]}, ${values[b]}`}`;
   }
 
   function setPlaying(playing) {
@@ -165,18 +234,23 @@ export function mountDemo(element) {
     if (index === last) pause();
 
     function place(t) {
-      for (const b of bars) {
-        const start = from.values.indexOf(b.value);
-        const end = to.values.indexOf(b.value);
+      const activeStep = t < 0.5 ? from : to;
+      for (const barItem of bars) {
+        const start = from.values.indexOf(barItem.value);
+        const end = to.values.indexOf(barItem.value);
         const slot = start + (end - start) * t;
-        const offset = (end - start) * Math.sin(t * Math.PI) * 47;
-        const active = t < 0.5 ? from.i : to.i;
+        const span = end - start;
+        const arc = span === 0 ? 0 : Math.sign(span) * Math.sqrt(Math.abs(span)) * 47;
+        const offset = arc * Math.sin(t * Math.PI);
         const pos = t < 0.5 ? start : end;
-        b.node.classList.toggle("is-accent", active < 0 || pos === active || pos === active + 1);
-        b.depth = y(slot) + offset * 0.33;
-        b.node.setAttribute("transform", `translate(${x(slot) + offset} ${b.depth})`);
+        barItem.node.classList.toggle(
+          "is-accent",
+          activeStep.a < 0 || pos === activeStep.a || pos === activeStep.b,
+        );
+        barItem.depth = y(slot) + offset * 0.33;
+        barItem.node.setAttribute("transform", `translate(${x(slot) + offset} ${barItem.depth})`);
       }
-      bars.sort((a, b) => a.depth - b.depth);
+      bars.sort((barA, barB) => barA.depth - barB.depth);
       bars.forEach(({ node }, i) => {
         if (group.children[i] !== node) group.insertBefore(node, group.children[i] || null);
       });
@@ -197,6 +271,27 @@ export function mountDemo(element) {
       else annotate(to);
     }
     frame = requestAnimationFrame(move);
+  }
+
+  function selectAlgorithm(nextKey) {
+    if (nextKey === algoKey || !ALGORITHMS[nextKey]) return;
+    pause();
+    algoKey = nextKey;
+    steps = ALGORITHMS[algoKey].steps;
+    last = steps.length - 1;
+    index = 0;
+    titleEl.textContent = ALGORITHMS[algoKey].title;
+    controlsEl.setAttribute("aria-label", ALGORITHMS[algoKey].title);
+    for (const btn of algoButtons) {
+      const active = btn.dataset.algo === algoKey;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    }
+    render(0, false);
+  }
+
+  for (const btn of algoButtons) {
+    btn.onclick = () => selectAlgorithm(btn.dataset.algo);
   }
 
   buttons.play.onclick = () => {
