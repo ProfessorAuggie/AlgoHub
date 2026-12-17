@@ -104,3 +104,10 @@ Because every asset is static and self-contained, you can deploy the repository 
 - **Add or edit platform cards:** Update the `PLATFORMS` array and navigation links in [`src/app.js`](src/app.js).
 - **Change the sorting demo dataset:** Edit `INITIAL_VALUES` in [`src/sort-demo.js`](src/sort-demo.js).
 - **Adjust theme colors or spacing tokens:** Modify CSS custom properties under `:root` and `:root[data-theme="dark"]` in [`styles.css`](styles.css).
+
+---
+
+## Author
+
+Created and maintained by **Vaibhav Kushwaha**.
+

@@ -157,7 +157,7 @@ function init() {
             <a href="https://codenerve.vercel.app/">CodeNerve</a>
             <a href="https://algonerve.vercel.app/">AlgoNerve</a>
           </div>
-          <span>&copy; ${new Date().getFullYear()} AlgoHub</span>
+          <span>&copy; ${new Date().getFullYear()} AlgoHub · Built by Vaibhav Kushwaha</span>
         </div>
       </footer>
     </div>
