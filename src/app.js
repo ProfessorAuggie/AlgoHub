@@ -185,18 +185,20 @@ function init() {
 
   const menuBtn = app.querySelector("#menu-toggle");
   const mobileNav = app.querySelector("#mobile-nav");
-  menuBtn.onclick = () => {
-    const open = mobileNav.hidden;
+  function setMenuOpen(open) {
     mobileNav.hidden = !open;
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.innerHTML = icon(open ? "close" : "menu");
-  };
+  }
+  menuBtn.onclick = () => setMenuOpen(mobileNav.hidden);
   mobileNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileNav.hidden = true;
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.innerHTML = icon("menu");
-    });
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !mobileNav.hidden) {
+      setMenuOpen(false);
+      menuBtn.focus();
+    }
   });
 
   app.querySelector("#browse-platforms").onclick = () => {
