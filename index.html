@@ -1,42 +1,130 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f7f4ee" />
-    <meta name="application-name" content="AlgoHub" />
-    <meta name="author" content="Vaibhav Kushwaha" />
-    <meta
-      name="description"
-      content="AlgoHub — Learn. Practice. Visualize. Central gateway to DSAlgoLab, CodeNerve, and AlgoNerve."
-    />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%232a2b2f%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M16%206.5%2025%2011l-9%204.5L7%2011z%22%20fill%3D%22%23e2705a%22%20stroke%3D%22%23e2705a%22%2F%3E%3Cpath%20d%3D%22m7%2016%209%204.5%209-4.5%22%20stroke%3D%22%23f7f4ee%22%2F%3E%3Cpath%20d%3D%22m7%2021%209%204.5%209-4.5%22%20stroke%3D%22%23f7f4ee%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
-    />
-    <title>AlgoHub · Learn. Practice. Visualize.</title>
-    <script>
-      (function () {
-        var theme = null;
-        try {
-          theme = localStorage.getItem("algohub:theme") || localStorage.getItem("dsalgolab:theme");
-        } catch (e) {}
-        if (theme !== "dark" && theme !== "light") {
-          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AlgoHub · Learn. Practice. Visualize.</title>
+  <meta name="description" content="Study data structures in DSAlgo Lab, practice in CodeNerve and visualize algorithms in AlgoNerve. Try three interactive sorting demos in AlgoHub.">
+  <meta name="application-name" content="AlgoHub">
+  <meta name="author" content="Vaibhav Kushwaha">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6fe">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AlgoHub · Learn. Practice. Visualize.">
+  <meta property="og:description" content="Explore DSAlgo Lab, CodeNerve and AlgoNerve from one place.">
+  <meta property="og:url" content="https://algohub-auggie.vercel.app/">
+  <meta property="og:image" content="https://algohub-auggie.vercel.app/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="icon" sizes="16x16 32x32 48x48" href="./favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="./assets/brand.svg">
+  <script>
+    // Select the palette before loading styles, even in storage-restricted windows.
+    const systemTheme = matchMedia("(prefers-color-scheme: dark)")
+    function initialTheme() {
+      try {
+        for (const key of ["algohub:theme","dsalgolab:theme"]) {
+          const choice = localStorage.getItem(key)
+          if (choice === "light" || choice === "dark") return choice
         }
-        document.documentElement.dataset.theme = theme;
-        if (theme === "dark") {
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.content = "#0b0c0e";
-        }
-      })();
-    </script>
-    <link rel="stylesheet" href="./styles.css" />
-    <script type="module" src="./src/app.js"></script>
-  </head>
-  <body>
-    <div id="app"></div>
-  </body>
+      } catch {}
+      return systemTheme.matches ? "dark" : "light"
+    }
+    document.documentElement.dataset.theme = initialTheme()
+    if (document.documentElement.dataset.theme === "dark") {
+      document.querySelector('meta[name="theme-color"]').content = "#0b1023"
+    }
+    document.documentElement.classList.add("js")
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body id="home">
+  <header>
+    <div class="wrap topbar">
+      <button class="tool" type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      </button>
+      <a class="brand" href="#home" aria-label="AlgoHub home" aria-describedby="byline">
+        <img src="./assets/brand.svg" alt="" width="34" height="34">
+        <span>Algo<mark>Hub</mark><small id="byline">By Vaibhav Kushwaha</small></span>
+      </a>
+      <nav class="nav" aria-label="Primary" id="mobile-nav">
+        <a href="#home" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-8H9v8H3Z"/></svg>
+          Home
+        </a>
+        <a href="https://dsalgolab.vercel.app/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>
+          Learn
+        </a>
+        <a href="https://codenerve.vercel.app/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>
+          Practice
+        </a>
+        <a href="https://algonerve.vercel.app/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8 12 3 22 8 12 13ZM2 12 12 17 22 12M2 16 12 21 22 16"/></svg>
+          Visualize
+        </a>
+      </nav>
+      <button class="tool" type="button" id="theme-toggle" aria-label="Change theme" hidden></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="welcome">
+        <h1 id="headline">Learn.<br>Practice.<br><em>Visualize.<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 15Q158 -5 396 12Q384 15 333 14Q180 5 6 19Z"/></svg></em></h1>
+        <p>Explore data structures and algorithms through guided lessons, coding problems, and interactive demos.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://dsalgolab.vercel.app/">Start learning
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </a>
+          <a class="btn" id="browse-platforms" href="#platforms-heading">Explore platforms
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+      <section id="hero-demo" aria-label="Sorting playground">
+        <noscript>Enable JavaScript to step through the three sorting algorithms.</noscript>
+      </section>
+    </section>
+
+    <section id="platforms" aria-labelledby="platforms-heading">
+      <h2 id="platforms-heading" tabindex="-1">DSA platforms <small>3</small></h2>
+      <div class="platform-grid">
+        <a class="platform-card" href="https://dsalgolab.vercel.app/">
+          <span class="number">01</span>
+          <img class="model" src="./assets/lessons.svg" alt="" width="176" height="100">
+          <h3>DSAlgo Lab</h3>
+          <p>Follow each step of an algorithm alongside its diagram and pseudocode.</p>
+          <span class="cta">Start learning <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </a>
+        <a class="platform-card" href="https://codenerve.vercel.app/">
+          <span class="number">02</span>
+          <img class="model" src="./assets/practice.svg" alt="" width="176" height="100">
+          <h3>CodeNerve</h3>
+          <p>Work through coding problems by topic and put each new technique to use.</p>
+          <span class="cta">Start practicing <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </a>
+        <a class="platform-card" href="https://algonerve.vercel.app/">
+          <span class="number">03</span>
+          <img class="model" src="./assets/visualize.svg" alt="" width="176" height="100">
+          <h3>AlgoNerve</h3>
+          <p>Change the input, pause a run, and see how your data moves through an algorithm.</p>
+          <span class="cta">Start visualizing <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>AlgoHub · A project by <strong>Vaibhav Kushwaha</strong></span>
+    <nav aria-label="Platforms">
+      <a href="https://dsalgolab.vercel.app/">DSAlgo Lab</a>
+      <a href="https://codenerve.vercel.app/">CodeNerve</a>
+      <a href="https://algonerve.vercel.app/">AlgoNerve</a>
+    </nav>
+  </footer>
+</body>
 </html>

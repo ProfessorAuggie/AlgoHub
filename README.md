@@ -1,113 +1,53 @@
 # AlgoHub
 
-> **Learn. Practice. Visualize.**  
-> A calm, zero-build central gateway connecting the DSA ecosystem — **DSAlgoLab**, **CodeNerve**, and **AlgoNerve** — paired with an interactive isometric sorting playground.
+**A project by Vaibhav Kushwaha**
 
-![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20ES%20Modules-e2705a?style=flat-square)
-![Dependencies](https://img.shields.io/badge/Dependencies-0-2a2b2f?style=flat-square)
-![Build%20Step](https://img.shields.io/badge/Build%20Step-None-2a2b2f?style=flat-square)
-![Theming](https://img.shields.io/badge/Theme-Light%20%26%20Dark-e2705a?style=flat-square)
+[Open AlgoHub](https://algohub-auggie.vercel.app/) to explore three ways to study data structures and algorithms.
 
----
+| Platform | What to do there |
+| --- | --- |
+| [DSAlgo Lab](https://dsalgolab.vercel.app/) | Learn concepts through illustrated lessons and pseudocode. |
+| [CodeNerve](https://codenerve.vercel.app/) | Practice coding problems organized by topic. |
+| [AlgoNerve](https://algonerve.vercel.app/) | Try new inputs and follow the algorithm as it runs. |
 
-## Ecosystem Gateways
+The homepage uses the DSAlgo Lab indigo and midnight themes, native system fonts and a set of isometric SVG illustrations. Its platform links also work with JavaScript disabled.
 
-AlgoHub serves as the unified entry point to three focused Data Structures & Algorithms platforms:
+## Try the sorting demo
 
-| # | Platform | Role | Description | Link |
-| :-: | :--- | :--- | :--- | :--- |
-| `01` | **DSAlgoLab** | `Learn · DSAlgoLab` | Learn DSA concepts through interactive explanations and visualizations. | [dsalgolab.vercel.app](https://dsalgolab.vercel.app/) |
-| `02` | **CodeNerve** | `Practice · CodeNerve` | Solve coding problems and strengthen problem-solving skills. | [codenerve.vercel.app](https://codenerve.vercel.app/) |
-| `03` | **AlgoNerve** | `Visualize · AlgoNerve` | Explore algorithms through interactive, step-by-step visualizations. | [algonerve.vercel.app](https://algonerve.vercel.app/) |
+Choose **Bubble**, **Selection** or **Insertion**. All three start with the same seven numbers. Select **Restart** for the first comparison, then step forward, rewind or press **Play**. The first visit previews a swap so you can see what a comparison looks like.
 
----
+The stage highlights the current pair and displays the operation and values being compared. Screen readers can follow the current step and array through the status region. Switching algorithms or leaving the tab pauses playback. The demo respects reduced motion preferences.
 
-## Highlights & Features
+The theme follows your system until you choose light or dark. Your preference stays in the current browser under `algohub:theme`. If browser storage is blocked, the theme switch still works for the current page.
 
-### 1. Isometric Sorting Playground (`src/sort-demo.js`)
-- **Three Sorting Algorithms:** Switch seamlessly between **Bubble sort**, **Selection sort**, and **Insertion sort** via the segmented algorithm selector.
-- **Interactive SVG Visualization:** Renders an isometric 7-bar stage (`[3, 5, 7, 2, 6, 1, 4]`) with hatched shadows, depth-sorted bars, and dynamic `Compare` / `New min` / `Shift` / `Swap` / `Sorted` callout pills.
-- **Full Playback Controls:** Step backward (`Previous step`), auto-play/pause (`Play` / `Pause` at `1150ms` intervals), step forward (`Next step`), and `Restart`.
-- **Smooth Motion & Tab Awareness:** Animates swaps and shifts along cosine-eased isometric arcs (`420ms`) and automatically pauses playback when the browser tab becomes hidden (`visibilitychange`).
-- **Accessible Announcements:** Updates a visually hidden `aria-live="polite"` region with the active algorithm, current array state, and operation on every step.
+## Run locally
 
-### 2. Flash-Free Light & Dark Theming (`index.html`, `src/app.js`, `styles.css`)
-- **Pre-Paint Theme Bootstrap:** An inline script in `<head>` resolves the saved theme before first paint (`algohub:theme`, falling back to `dsalgolab:theme`, then `prefers-color-scheme: dark`) and syncs `<meta name="theme-color">`.
-- **Warm Paper & Charcoal Palettes:** Light mode uses warm off-white surfaces (`#f7f4ee`) with coral accents (`#e2705a`) and subtle SVG fractal-noise paper grain; dark mode switches to `#0b0c0e` / `#141518` surfaces with `#e8694e` accents.
+From the repository root, run
 
-### 3. Self-Hosted Variable Typography (`assets/fonts/`)
-- Ships local WOFF2 variable fonts for **Inter Variable** (`100–900`) and **JetBrains Mono Variable** (`100–800`), covering both `latin` and `latin-ext` subsets with `font-display: swap` and zero third-party font requests.
-
-### 4. Responsive & Keyboard-First UI (`src/app.js`, `styles.css`)
-- **Responsive Breakpoints:** Adapts cleanly across desktop, tablet (`<= 900px` stacked hero and single-column platform cards), mobile (`<= 760px` drawer menu), and compact screens (`<= 480px` full-width hero buttons).
-- **Keyboard & Motion Support:** Mobile navigation supports `Escape` key dismissal with focus return to `#menu-toggle`, clear `:focus-visible` outlines across cards and controls, and `prefers-reduced-motion: reduce` support (instant scrolling, disabled CSS transitions, and non-animated sorting steps).
-
----
-
-## Project Structure
-
-```text
-AlgoHub/
-├── index.html                                 # Document shell, SVG favicon, theme bootstrap, module entry
-├── styles.css                                 # Font faces, light/dark CSS tokens, layout, responsive rules
-├── src/
-│   ├── app.js                                 # Shell rendering, platform cards, theme & mobile nav state
-│   └── sort-demo.js                           # Isometric Bubble, Selection & Insertion sort SVG playground
-└── assets/
-    └── fonts/
-        ├── inter-latin-BwkfbSeq.woff2         # Inter Variable (Latin)
-        ├── inter-latin-ext-DpK-iCPk.woff2     # Inter Variable (Latin-ext)
-        ├── jetbrains-mono-latin-B9CIFXIH.woff2    # JetBrains Mono Variable (Latin)
-        └── jetbrains-mono-latin-ext-DBQx-q_a.woff2 # JetBrains Mono Variable (Latin-ext)
+```sh
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
----
+Visit [localhost on port 8000](http://127.0.0.1:8000/). Use HTTP so the browser can load the JavaScript modules. The site has no runtime packages or build step.
 
-## Local Development
+## Test
 
-AlgoHub uses native browser ES Modules (`<script type="module" src="./src/app.js"></script>`), so it requires no `npm install` or bundler. Because browsers enforce CORS on ES module imports, serve the directory over a local HTTP server rather than opening `index.html` via `file://`.
+With a Python virtual environment active, run
 
-```bash
-# Clone the repository
-git clone https://github.com/ProfessorAuggie/AlgoHub.git
-cd AlgoHub
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python -B tests/browser.py
 ```
 
-Start any static file server from the project root:
+The suite starts a temporary local server and Chromium profiles. It checks all three sorting traces, playback, platform destinations, mobile navigation, keyboard focus, theme persistence, blocked storage and the no-script layout. The tests check destination URLs locally without contacting the linked services.
 
-```bash
-# Option 1: Python 3
-python -m http.server 8080
+## Files and deployment
 
-# Option 2: Node.js (serve)
-npx serve .
+- `index.html` contains the navigation, platform cards and initial theme selection.
+- `styles.css` defines the themes, layout and responsive controls.
+- `src/app.js` manages the navigation, theme switch and demo setup.
+- `src/sort-demo.js` builds the sorting steps and renders the interactive SVG.
+- `assets/` holds the brand graphics and platform illustrations.
 
-# Option 3: VS Code Live Server extension
-# Right-click index.html -> "Open with Live Server"
-```
-
-Then open `http://localhost:8080` (or the port printed by your server).
-
----
-
-## Deployment
-
-Because every asset is static and self-contained, you can deploy the repository root directly—with **no build command** and **output directory `.`**—to any static host:
-
-- **Vercel** / **Netlify** / **Cloudflare Pages**
-- **GitHub Pages** (serve from `main` branch root `/`)
-
----
-
-## Customization
-
-- **Add or edit platform cards:** Update the `PLATFORMS` array and navigation links in [`src/app.js`](src/app.js).
-- **Change the sorting demo dataset:** Edit `INITIAL_VALUES` in [`src/sort-demo.js`](src/sort-demo.js).
-- **Adjust theme colors or spacing tokens:** Modify CSS custom properties under `:root` and `:root[data-theme="dark"]` in [`styles.css`](styles.css).
-
----
-
-## Author
-
-Created and maintained by **Vaibhav Kushwaha**.
-
+Serve the repository root as a static site. Include the root favicon and the `assets/` and `src/` directories when deploying.
